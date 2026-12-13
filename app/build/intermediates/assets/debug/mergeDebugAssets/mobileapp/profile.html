@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a7192b">
+    <title>My profile | PROTECT</title>
+    <script>
+        try {
+            const navigation = JSON.parse(sessionStorage.getItem('protect-optimistic-navigation') || 'null');
+            sessionStorage.removeItem('protect-optimistic-navigation');
+            const age = navigation ? Date.now() - navigation.at : -1;
+            if (navigation && navigation.path === location.pathname &&
+                Number.isFinite(navigation.at) && age >= 0 && age <= 5000) {
+                document.documentElement.classList.remove('auth-pending');
+            }
+        } catch (error) {
+            console.warn('Could not read the in-app navigation marker.', error);
+        }
+    </script>
+    <link rel="icon" href="../../signin/ProtectLogoClear.png">
+    <link rel="stylesheet" href="mobile.css?v=mobile-profile-adaptive-55">
+</head>
+<body>
+    <main class="mobile-profile-page">
+        <header class="profile-hero">
+            <h1 id="profile-title">My Profile</h1>
+            <div class="profile-identity">
+                <span class="profile-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="23" r="12"/>
+                        <path d="M12 56v-3a20 17 0 0 1 40 0v3"/>
+                    </svg>
+                </span>
+                <strong data-profile-username></strong>
+                <strong data-account-email></strong>
+                <span class="profile-signed-in"><span aria-hidden="true">●</span> Signed in</span>
+                <label class="profile-office-select">
+                    <select aria-label="City office">
+                        <option value="" selected disabled>Choose office</option>
+                        <option value="digos">Digos City Office</option>
+                        <option value="davao">Davao City Office</option>
+                        <option value="tagum">Tagum City Office</option>
+                        <option value="bansalan">Bansalan City Office</option>
+                    </select>
+                </label>
+            </div>
+        </header>
+        <section class="mobile-profile" aria-labelledby="profile-title">
+            <dl class="profile-details">
+                <div class="profile-detail">
+                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M3 21v-1a9 7 0 0 1 18 0v1z"/></svg>User Account</dt>
+                    <dd data-account-email></dd>
+                </div>
+                <div class="profile-detail">
+                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5H2Zm0 13h20M5 11v7m5-7v7m4-7v7m5-7v7"/></svg>Assigned Office</dt>
+                    <dd data-profile-office>Not yet selected</dd>
+                </div>
+                <div class="profile-detail">
+                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 3"/></svg>Login Status</dt>
+                    <dd><span class="profile-active"><span aria-hidden="true">●</span> Active</span></dd>
+                </div>
+            </dl>
+            <button class="primary" id="edit-account" type="button" aria-expanded="false" aria-controls="account-form" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></svg>
+                Edit account
+            </button>
+            <form id="account-form" hidden>
+                <label>Email address
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>New password (optional)
+                    <input type="password" name="password" autocomplete="new-password" minlength="8">
+                </label>
+                <label>Confirm new password
+                    <input type="password" name="confirmation" autocomplete="new-password">
+                </label>
+                <div id="account-verification" hidden>
+                    <button type="button" id="send-account-code">Send verification code</button>
+                    <label>Verification code
+                        <input name="nonce" autocomplete="one-time-code" inputmode="numeric">
+                    </label>
+                </div>
+                <div class="account-actions">
+                    <button class="primary" type="submit">Save changes</button>
+                    <button type="button" id="cancel-account-edit">Cancel</button>
+                </div>
+            </form>
+            <p id="account-message" role="status"></p>
+            <p class="profile-error" data-sign-out-error role="alert"></p>
+            <button class="profile-sign-out" type="button" data-profile-sign-out>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+                Sign out
+            </button>
+            <a class="profile-back" href="mobile.html">Back to Walk-ins</a>
+        </section>
+    </main>
+    <script src="../../auth/vendor/supabase-2.49.8.js"></script>
+    <script src="../../auth/config.js"></script>
+    <script src="../../auth/client.js"></script>
+    <script src="profile.js?v=profile-full-name-3"></script>
+    <script src="../../auth/guard.js?v=optimistic-navigation-11"></script>
+</body>
+</html>

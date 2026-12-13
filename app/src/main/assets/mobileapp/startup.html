@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#8f0710">
+    <title>Welcome | PROTECT</title>
+    <link rel="icon" href="../../signin/ProtectLogoClear.png">
+    <link rel="stylesheet" href="entry.css?v=welcome-adaptive-18">
+</head>
+<body class="entry-startup-page">
+    <main class="entry-shell entry-shell--startup" aria-labelledby="welcome-title">
+        <header class="entry-startup-brand">
+            <img src="../../signin/ProtectLogoClear.png" alt="Parole and Probation Administration seal">
+            <strong>PROTECT</strong>
+            <span>Probation Records Organization, Tracking,<br>Establishment, and Compliance Tool</span>
+        </header>
+        <section class="entry-card entry-card--startup">
+            <h1 id="welcome-title">Welcome!</h1>
+            <p class="entry-startup-copy">Your digital companion for managing parole and probation operations.</p>
+            <ul class="entry-feature-list">
+                <li class="entry-feature">
+                    <div class="entry-feature-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 16V8h29v48H36M39 34h12m-5-4 5 4-5 4" fill="none" stroke="#fff9ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="21" r="5" fill="#ffca50"/><path d="m12 39 6-8 9-2 6 8h6M26 30l-6 13 9 5 2 10M20 43l-4 8-8 7" fill="none" stroke="#ffca50" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <div class="entry-feature-copy">
+                        <h2>Add Walk-In</h2>
+                        <p>Record a client’s walk-in visit with their information and purpose.</p>
+                    </div>
+                </li>
+                <li class="entry-feature">
+                    <div class="entry-feature-art"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="45" height="45" rx="5" fill="#fff9ed"/><path fill="#fff9ed" stroke="#88080e" stroke-width="2" d="M19 9h5a5 5 0 0 1 10 0h5v8H19z"/><path fill="none" stroke="#88080e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m14 26 3 3 5-6m-8 14 3 3 5-6m-8 14 3 3 5-6m6-18h15m-15 11h10"/><circle cx="48" cy="47" r="15" fill="#ffca50" stroke="#88080e" stroke-width="2"/><circle cx="48" cy="42" r="4.5" fill="#88080e"/><path d="M39 55a9 9 0 0 1 18 0Z" fill="#88080e"/></svg></div>
+                    <div class="entry-feature-copy">
+                        <h2>View Walk-Ins</h2>
+                        <p>Check and manage all recorded walk-in visits.</p>
+                    </div>
+                </li>
+                <li class="entry-feature">
+                    <div class="entry-feature-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff9ed" d="M13 6h35l8 8v40a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/><path d="M17 16h28M17 23h19m-19 7h11" fill="none" stroke="#88080e" stroke-width="2.5" stroke-linecap="round"/><g fill="#ed9b10"><rect x="17" y="43" width="8" height="10" rx="1.5"/><rect x="29" y="36" width="8" height="17" rx="1.5"/><rect x="41" y="28" width="8" height="25" rx="1.5"/></g></svg></div>
+                    <div class="entry-feature-copy">
+                        <h2>Walk-In Reports</h2>
+                        <p>Generate and print summaries of walk-in visits by date or period.</p>
+                    </div>
+                </li>
+            </ul>
+            <a class="entry-button" href="login.html">
+                <span>Get Started</span>
+            </a>
+            <p class="entry-status" id="startup-status" role="status" aria-live="polite">Checking your sign-in...</p>
+            <p class="entry-notice">
+                <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2c4 3 8 4 13 5v16c0 4-6 8-13 11C9 31 3 27 3 23V7c5-1 9-2 13-5Z" fill="none" stroke="#87080e"/><path d="M12 16v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#bd5005"/><rect x="10" y="15" width="12" height="11" rx="2" fill="#ed9b20"/><path d="M16 19v3" stroke="#87080e"/></svg>
+                For authorized PROTECT users only.
+            </p>
+        </section>
+    </main>
+    <script src="../../auth/vendor/supabase-2.49.8.js"></script>
+    <script src="../../auth/config.js"></script>
+    <script src="../../auth/client.js"></script>
+    <script src="startup.js"></script>
+</body>
+</html>

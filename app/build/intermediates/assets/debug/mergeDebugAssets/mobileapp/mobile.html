@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a7192b">
+    <title>Walk-ins | PROTECT</title>
+    <script>
+        try {
+            const navigation = JSON.parse(sessionStorage.getItem('protect-optimistic-navigation') || 'null');
+            sessionStorage.removeItem('protect-optimistic-navigation');
+            const age = navigation ? Date.now() - navigation.at : -1;
+            if (navigation && navigation.path === location.pathname &&
+                Number.isFinite(navigation.at) && age >= 0 && age <= 5000) {
+                document.documentElement.classList.remove('auth-pending');
+            }
+        } catch (error) {
+            console.warn('Could not read the in-app navigation marker.', error);
+        }
+    </script>
+    <link rel="icon" href="../../signin/ProtectLogoClear.png">
+    <link rel="stylesheet" href="mobile.css?v=home-adaptive-39">
+    <link rel="stylesheet" href="../../system-select.css?v=shared-select-1">
+    <link rel="stylesheet" href="../../system-calendar.css?v=shared-calendar-1">
+    <script src="../../system-select.js?v=shared-select-1" defer></script>
+</head>
+<body>
+    <main class="walk-in-dashboard">
+        <section class="top-panel">
+            <header class="brand">
+                <div class="brand-lockup">
+                    <img src="../../signin/ProtectLogoClear.png" alt="">
+                    <h1>PROTECT</h1>
+                </div>
+                <a class="profile-link walk-in-content" href="profile.html" aria-label="Profile" title="Profile">
+                    <span class="profile-initial" id="profile-initial" aria-hidden="true">P</span>
+                </a>
+            </header>
+            <h2 class="home-greeting" id="welcome-title">Good Day!</h2>
+            <p class="home-greeting-copy">Manage records, monitor walk-ins, and stay on track.</p>
+        </section>
+        <div class="walk-in-content">
+            <section class="summary-card" aria-label="Walk-in Summary">
+                <div class="mobile-hero">
+                    <svg class="desk-calendar" viewBox="0 0 90 86" aria-hidden="true">
+                        <path fill="#781119" d="M6 21L1 73H80V21Z"/>
+                        <rect x="7" y="15" width="76" height="64" rx="6" fill="#fffaf2" stroke="#a91b21" stroke-width="4"/>
+                        <path fill="#ca1421" d="M5 31V18Q5 11 12 11H78Q85 11 85 18V31Z"/>
+                        <path stroke="#89141a" stroke-width="9" stroke-linecap="round" d="M21 8v11M45 8v11M69 8v11"/>
+                        <path stroke="#ffbf4e" stroke-width="5" stroke-linecap="round" d="M21 6v12M45 6v12M69 6v12"/>
+                        <rect x="16" y="36" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="29" y="36" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="42" y="36" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="55" y="36" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="68" y="36" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="16" y="48" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="29" y="48" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="42" y="48" width="9" height="8" rx="1.5" fill="#ffba69"/><rect x="55" y="48" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="68" y="48" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="16" y="60" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="29" y="60" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="42" y="60" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="55" y="60" width="9" height="8" rx="1.5" fill="#ead6c1"/><rect x="68" y="60" width="9" height="8" rx="1.5" fill="#ead6c1"/>
+                    </svg>
+                    <div class="summary-periods" role="group" aria-label="Walk-in summary by period">
+                        <button class="summary-period" type="button" data-period="today" aria-pressed="true">
+                            <span>Today</span>
+                            <strong id="count-today">0</strong>
+                        </button>
+                        <button class="summary-period" type="button" data-period="monthly" aria-pressed="false">
+                            <span>This Month</span>
+                            <strong id="count-monthly">0</strong>
+                        </button>
+                        <button class="summary-period" type="button" data-period="yearly" aria-pressed="false">
+                            <span>This Year</span>
+                            <strong id="count-yearly">0</strong>
+                        </button>
+                    </div>
+                </div>
+                <button class="primary add" id="add-visit" type="button"><span aria-hidden="true">＋</span> Add Walk-in</button>
+            </section>
+            <section class="today-list" aria-labelledby="list-title">
+                <header class="list-header">
+                    <h2 id="list-title">Today's Walk-ins</h2>
+
+                </header>
+                <ul id="visits"></ul>
+                <p id="walk-in-sync" role="status"></p>
+                <p class="empty" id="empty" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1H3Zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5h-3"></path></svg>
+                    <span>No walk-ins recorded for this period.</span>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="add-dialog" aria-labelledby="add-title">
+        <header class="add-header">
+            <div class="add-banner-copy">
+                <h2 id="add-title">Add Walk-in Record</h2>
+                <p>Register the client's visit and keep it in the office records.</p>
+            </div>
+            <span class="add-banner-notepad-label" aria-hidden="true">Walk-ins</span>
+        </header>
+        <form id="visit-form">
+            <label><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg>Name <b aria-hidden="true">*</b></span><input name="name" required maxlength="120" placeholder="Enter name..."></label>
+            <label>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-9-1v3"/></svg>Purpose <b aria-hidden="true">*</b></span>
+                <select name="purpose" required>
+                    <option value="" disabled selected>Select purpose...</option>
+                    <option>Case registration</option>
+                    <option>Clearance</option>
+                    <option>Document request</option>
+                    <option>Follow-up</option>
+                    <option>Inquiry</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <label id="other-purpose" hidden>Other purpose <input name="otherPurpose" maxlength="160" disabled></label>
+            <div class="date-field">
+                <label for="mobile-visit-date"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>Date <b aria-hidden="true">*</b></span></label>
+                <input id="mobile-visit-date" name="date" type="date" required>
+            </div>
+            <label><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time <b aria-hidden="true">*</b></span><input name="time" type="time" required></label>
+            <label><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zm9 0v6h5M8 13h8m-8 4h6"/></svg>Remarks <span class="optional">(Optional)</span></span><textarea name="notes" rows="2" maxlength="1000" placeholder="Add remarks..."></textarea></label>
+            <p id="save-error" role="alert" hidden></p>
+            <button class="primary" type="submit">Add Walk-in</button>
+            <button id="home-add" type="button" aria-label="Close and return to Walk-ins">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 11 12 1l11 10h-3v11h-6v-7h-4v7H4V11Z"/></svg>
+                <span>Home</span>
+            </button>
+        </form>
+    </dialog>
+
+    <script src="../../record/data.js"></script>
+    <script src="../../walk-ins/visits.js"></script>
+    <script src="mobile.js?v=home-list-34"></script>
+    <script src="../../system-calendar.js?v=shared-calendar-1"></script>
+    <script src="../../auth/vendor/supabase-2.49.8.js"></script>
+    <script src="../../auth/config.js"></script>
+    <script src="../../auth/client.js"></script>
+    <script src="../../auth/guard.js?v=optimistic-navigation-11"></script>
+</body>
+</html>

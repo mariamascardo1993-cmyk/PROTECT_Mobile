@@ -1,0 +1,8 @@
+ph.protect.mobile.app-pngs-0 C:\Users\User\Downloads\Protect_mobile\app\build\generated\res\pngs\debug
+ph.protect.mobile.app-updated_navigation_xml-1 C:\Users\User\Downloads\Protect_mobile\app\build\generated\updated_navigation_xml\debug
+ph.protect.mobile.app-packageDebugResources-2 C:\Users\User\Downloads\Protect_mobile\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+ph.protect.mobile.app-packageDebugResources-3 C:\Users\User\Downloads\Protect_mobile\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+ph.protect.mobile.app-debug-4 C:\Users\User\Downloads\Protect_mobile\app\build\intermediates\merged_res\debug\mergeDebugResources
+ph.protect.mobile.app-debug-5 C:\Users\User\Downloads\Protect_mobile\app\src\debug\res
+ph.protect.mobile.app-main-6 C:\Users\User\Downloads\Protect_mobile\app\src\main\res
+gradleHome-0 C:\Users\User\.gradle
